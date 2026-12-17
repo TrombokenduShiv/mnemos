@@ -4,6 +4,8 @@ A Zero-Dependency Local Semantic Memory Engine, built for the **Zero Dependency 
 
 Mnemos provides fully offline, private semantic search over local documents without relying on a single external library or framework. Every single component—from the storage engine and data structures to the word embeddings and machine learning algorithms—is built from first principles using solely the Go standard library. There is absolutely no `github.com/...` in our `go.mod` file.
 
+> **Open Source & Go Package:** Mnemos is now open for open-source contributions! All issues, pull requests, and contributions are judged and checked strictly against the rules in [contribution.md](contribution.md) before passing. Using the `mnemos` Go package (`github.com/TrombokenduShiv/mnemos`) is also warmly appreciated.
+
 ## 🚀 Features & Architecture
 
 Mnemos is fully self-contained and offers a state-of-the-art retrieval pipeline. 
@@ -44,6 +46,22 @@ go build -trimpath -ldflags="-s -w" -o mnemos.exe ./cmd/mnemos
 Building the exact same commit twice yields a byte-identical binary.
 - Build 1 SHA256: `14c43d720a0a1c51b2db226ea62b57e209550bc549cb7e83dd2a383c39080691`
 - Build 2 SHA256: `14c43d720a0a1c51b2db226ea62b57e209550bc549cb7e83dd2a383c39080691`
+
+### 📦 Using the Mnemos Go Package
+
+Using the `mnemos` package from the Go ecosystem is greatly appreciated!
+
+- **Install the CLI with `go install`:**
+  ```bash
+  go install github.com/TrombokenduShiv/mnemos/cmd/mnemos@latest
+  ```
+- **Add the module or browse Go docs:**
+  ```bash
+  go get github.com/TrombokenduShiv/mnemos
+  ```
+  Package documentation is available at [pkg.go.dev/github.com/TrombokenduShiv/mnemos](https://pkg.go.dev/github.com/TrombokenduShiv/mnemos).
+
+Currently, `doc.go` documents the root `mnemos` package while the core engine implementations live under `internal/`. Pull requests that expose a clean, zero-dependency public Go API outside `internal/` for direct library imports are especially welcome (following [contribution.md](contribution.md)).
 
 ## 📖 Usage Guide
 
@@ -104,5 +122,16 @@ Mnemos was constructed under the strict constraints of a Zero-Dependency hackath
 
 Everything is natively implemented in Go. See [STDLIB.md](STDLIB.md) and [DEPENDENCY_PROOF.md](DEPENDENCY_PROOF.md) for a detailed breakdown of every standard-library implementation.
 
+## 🤝 Contributing
+
+**Mnemos is now open for open-source contributions!** Whether you want to report a bug, suggest an idea, improve tests and docs, or help expose a public Go library API outside `internal/`, we welcome your help.
+
+**Strict Review Policy:** All issues, pull requests, and contributions are judged and checked strictly against the rules in [contribution.md](contribution.md) before passing or being merged. In particular:
+- **Zero Dependencies (Non-Negotiable):** Go standard library only—no `require` block in `go.mod`, no `go.sum`, no `golang.org/x/...`, and no vendored external code.
+- **Verification & Hygiene:** `gofmt`, `go vet ./...`, `go test ./...`, and the dependency self-check in [contribution.md](contribution.md) must pass, with no binaries or `.mnemos/` data directories committed.
+- **Offline Privacy & Honesty:** No outbound network calls or telemetry, deterministic behavior, and accurate documentation in [STDLIB.md](STDLIB.md) and this README.
+
+Please read [contribution.md](contribution.md) in full before opening an issue or pull request. Using the `github.com/TrombokenduShiv/mnemos` Go package and sharing feedback or contributions to expand its public Go API is also deeply appreciated.
+
 ## 📜 License
-MIT License
+[MIT License](LICENSE)
